@@ -1,0 +1,67 @@
+<html>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <!-- Import Materialize CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/materialize/1.0.0/css/materialize.min.css">
+    <!-- Import Material Icons -->
+    <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet">
+    <style>
+      .container {
+        margin-top: 50px;
+      }
+      h1 {
+        text-align: center;
+        font-size: 36px;
+      }
+      .input-group {
+        margin: 50px auto;
+        width: 75%;
+        text-align: center;
+      }
+      .input-field {
+        width: 100%;
+      }
+      .result-box, .emotion-box {
+        width: 50%;
+        height: 150px;
+        margin: 50px auto;
+        text-align: center;
+        border: 1px solid black;
+        border-radius: 10px;
+        padding-top: 50px;
+      }
+      .result-title, .emotion-title {
+        font-weight: bold;
+        margin-bottom: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1 class="header">My Machine Learning APP</h1>
+      <div class="input-group">
+        <form action="/result" method="post">
+          <div class="input-field">
+            <textarea id="textarea1" class="materialize-textarea" name="input_text" placeholder="Enter your text here" maxlength="500"></textarea>
+          </div>
+          <br><br>
+          <button class="btn waves-effect waves-light" type="submit" name="action">Submit
+            <i class="material-icons right">send</i>
+          </button>
+        </form>
+      </div>
+      <h4 class="result-title center-align">Result</h4>
+      <!-- <div class="result-box"> -->
+        <div class="card-panel teal lighten-2 center-align">
+          <span class="white-text" id="result"> {{result}}</span>
+        </div>
+      <!-- </div> -->
+      <h4 class="emotion-title center-align">Emotion</h4>
+      <!-- <div class="emotion-box"> -->
+        <div class="card-panel teal lighten-2 center-align">
+          <span class="white-text" id="emotion">{{emotion}}</span>
+        </div>
+      <!-- </div> -->
+    </div>
